@@ -1,0 +1,20 @@
+import java.sql.Connection;
+import java.sql.DriverManager;
+
+public class TestConnection {
+    public static void main(String[] args) {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection con = DriverManager.getConnection(
+                "jdbc:mysql://localhost:3306/bankmanagementsystem?useSSL=false&allowPublicKeyRetrieval=true",
+                "root",
+                "Hpm@1234AB!"
+            );
+            System.out.println("✅ Connection successful!");
+            con.close();
+        } catch (Exception e) {
+            System.out.println("❌ Connection failed!");
+            e.printStackTrace();
+        }
+    }
+}

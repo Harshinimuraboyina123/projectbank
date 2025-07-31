@@ -1,0 +1,53 @@
+-- Create database if not exists
+CREATE DATABASE IF NOT EXISTS bankmanagementsystem;
+USE bankmanagementsystem;
+
+-- Drop tables if they already exist (optional)
+DROP TABLE IF EXISTS bank;
+DROP TABLE IF EXISTS login;
+DROP TABLE IF EXISTS signup;
+
+-- Create signup table
+CREATE TABLE signup (
+    formno VARCHAR(20) PRIMARY KEY,
+    name VARCHAR(50),
+    father_name VARCHAR(50),
+    dob DATE,
+    gender VARCHAR(10),
+    email VARCHAR(50),
+    marital_status VARCHAR(15),
+    address VARCHAR(100),
+    city VARCHAR(30),
+    pincode VARCHAR(10),
+    state VARCHAR(30)
+);
+
+-- Create login table
+CREATE TABLE login (
+    formno VARCHAR(20),
+    cardnumber VARCHAR(25),
+    pin VARCHAR(10),
+    FOREIGN KEY (formno) REFERENCES signup(formno)
+);
+
+-- Create bank table (for transactions)
+CREATE TABLE bank (
+    pin VARCHAR(10),
+    date DATETIME,
+    mode VARCHAR(20),
+    amount VARCHAR(20)
+);
+
+-- Insert sample signup data
+INSERT INTO signup (formno, name, father_name, dob, gender, email, marital_status, address, city, pincode, state)
+VALUES ('F001', 'Harshini Priya', 'Srinivas', '2005-05-10', 'Female', 'harshini@gmail.com', 'Single', 'Some Address', 'Hyderabad', '500001', 'Telangana');
+
+-- Insert sample login data
+INSERT INTO login (formno, cardnumber, pin)
+VALUES ('F001', '1234567890123456', '1234');
+
+-- Insert sample bank transactions
+INSERT INTO bank (pin, date, mode, amount)
+VALUES 
+('1234', NOW(), 'Deposit', '10000'),
+('1234', NOW(), 'Withdrawl', '2000');
