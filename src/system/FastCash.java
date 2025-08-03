@@ -35,13 +35,13 @@ public class FastCash extends JFrame implements ActionListener {
         title.setBounds(200, 300, 400, 35);
         bgLabel.add(title);
 
-        rs100    = makeButton("Rs 100",    170, 380, "100");
-        rs500    = makeButton("Rs 500",    390, 380, "500");
-        rs1000   = makeButton("Rs 1000",   170, 425, "1000");
-        rs2000   = makeButton("Rs 2000",   390, 425, "2000");
-        rs5000   = makeButton("Rs 5000",   170, 470, "5000");
-        rs10000  = makeButton("Rs 10000",  390, 470, "10000");
-        backBtn  = makeButton("BACK",      390, 515, "BACK");
+        rs100 = makeButton("Rs 100", 170, 380, "100");
+        rs500 = makeButton("Rs 500", 390, 380, "500");
+        rs1000 = makeButton("Rs 1000", 170, 425, "1000");
+        rs2000 = makeButton("Rs 2000", 390, 425, "2000");
+        rs5000 = makeButton("Rs 5000", 170, 470, "5000");
+        rs10000 = makeButton("Rs 10000", 390, 470, "10000");
+        backBtn = makeButton("BACK", 390, 515, "BACK");
 
         bgLabel.add(rs100);
         bgLabel.add(rs500);
@@ -114,7 +114,7 @@ public class FastCash extends JFrame implements ActionListener {
      * Uses legacy Conn helper (expects fields c:Connection).
      */
     private void withdrawAmount(double amount) {
-        Conn conn = new Conn();  // your existing DB helper
+        Conn conn = new Conn(); // your existing DB helper
         try {
             conn.c.setAutoCommit(false); // start transaction
 
@@ -169,12 +169,21 @@ public class FastCash extends JFrame implements ActionListener {
             new Transactions(pin).setVisible(true);
 
         } catch (Exception ex) {
-            try { conn.c.rollback(); } catch (Exception ignore) {}
+            try {
+                conn.c.rollback();
+            } catch (Exception ignore) {
+            }
             ex.printStackTrace();
             JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
         } finally {
-            try { conn.c.setAutoCommit(true); } catch (Exception ignore) {}
-            try { conn.c.close(); } catch (Exception ignore) {}
+            try {
+                conn.c.setAutoCommit(true);
+            } catch (Exception ignore) {
+            }
+            try {
+                conn.c.close();
+            } catch (Exception ignore) {
+            }
         }
     }
 

@@ -1,4 +1,5 @@
 package system;
+
 import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -35,7 +36,8 @@ public class MiniStatement extends JFrame implements ActionListener {
             Conn c = new Conn();
             ResultSet rs = c.s.executeQuery("SELECT * FROM login WHERE pin = '" + pin + "'");
             while (rs.next()) {
-                l3.setText("Card Number:    " + rs.getString("cardno").substring(0, 4) + "XXXXXXXX" + rs.getString("cardno").substring(12));
+                l3.setText("Card Number:    " + rs.getString("card_number").substring(0, 4) + "XXXXXXXX"
+                        + rs.getString("card_number").substring(12));
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -45,7 +47,8 @@ public class MiniStatement extends JFrame implements ActionListener {
         try {
             int balance = 0;
             Conn c1 = new Conn();
-            ResultSet rs = c1.s.executeQuery("SELECT * FROM transactions WHERE pin = '" + pin + "' ORDER BY date DESC LIMIT 10");
+            ResultSet rs = c1.s
+                    .executeQuery("SELECT * FROM transactions WHERE pin = '" + pin + "' ORDER BY date DESC LIMIT 10");
             StringBuilder statementHtml = new StringBuilder("<html>");
 
             while (rs.next()) {

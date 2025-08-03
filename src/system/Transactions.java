@@ -33,7 +33,7 @@ public class Transactions extends JFrame implements ActionListener {
             bgLabel.setBounds(0, 0, 960, 700);
             bgLabel.setLayout(null);
         }
-        add(bgLabel);  // Always add bgLabel first
+        add(bgLabel); // Always add bgLabel first
 
         // Add components to bgLabel, not to "this"
         JLabel title = new JLabel("Please Select Your Transaction");

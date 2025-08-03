@@ -1,3 +1,4 @@
+
 package system;
 
 import javax.swing.*;
@@ -5,13 +6,14 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
 
-public class SignupThree extends JFrame implements ActionListener{
+public class SignupThree extends JFrame implements ActionListener {
     JRadioButton r1, r2, r3, r4;
     JCheckBox c1, c2, c3, c4, c5, c6, c7;
     JButton submit, cancel;
     String formno;
+
     SignupThree(String formno) {
-        this.formno=formno;
+        this.formno = formno;
         setTitle("Signup Form - Page 3");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(1000, 700); // Set the window size
@@ -166,57 +168,56 @@ public class SignupThree extends JFrame implements ActionListener{
         add(scrollPane);
         setVisible(true);
     }
-    public void actionPerformed(ActionEvent ae){
-        if(ae.getSource()==submit){
-            String accountType=null;
-            if(r1.isSelected()){
-                accountType="Saving Account";
-            }else if(r2.isSelected()){
-                accountType="Fixed Deposit Account";
-            }else if(r3.isSelected()){
-                accountType="Current Account";
-            }else if(r3.isSelected()){
-                accountType="Reccuring Deposit Account";
-            }
-            Random random=new Random();
-            String cardnumber="" + Math.abs((random.nextLong()%90000000L)+5040936000000000L);
-            String pinnumber=""+Math.abs((random.nextLong()%9000L)+1000L);
-            String facility="";
-            if(c1.isSelected()){
-                facility=facility+"ATM Card";
-            }else if(c2.isSelected()){
-                facility=facility+"Internet Banking";
-            }else if(c3.isSelected()){
-                facility=facility+"Mobile Banking";
-            }else if(c4.isSelected()){
-                facility=facility+"EMAIL & SMS Alerts";
-            }else if(c5.isSelected()){
-                facility=facility+"Cheque Book";
-            }else if(c6.isSelected()){
-                facility=facility+"E-Statement";
-            }
-            try{
-            if(accountType.equals("")){
-                JOptionPane.showMessageDialog(null,"Account Type is Required");
-            }else{
-                Conn conn=new Conn();
-                String query1="INSERT INTO signupthree VALUES ('"+formno+"','"+accountType+"','"+cardnumber+"','"+pinnumber+"','"+facility+"')";
-                String query2="INSERT INTO signupthree VALUES ('"+formno+"','"+accountType+"','"+cardnumber+"','"+pinnumber+"')";
 
-                conn.s.executeUpdate(query1);
-                conn.s.executeUpdate(query2);
-                JOptionPane.showMessageDialog(null,"Card Number:"+ cardnumber +"\n Pin:"+pinnumber);
+    public void actionPerformed(ActionEvent ae) {
+        if (ae.getSource() == submit) {
+            String accountType = null;
+            if (r1.isSelected()) {
+                accountType = "Saving Account";
+            } else if (r2.isSelected()) {
+                accountType = "Fixed Deposit Account";
+            } else if (r3.isSelected()) {
+                accountType = "Current Account";
+            } else if (r3.isSelected()) {
+                accountType = "Reccuring Deposit Account";
             }
+            Random random = new Random();
+            String cardnumber = "" + Math.abs((random.nextLong() % 90000000L) + 5040936000000000L);
+            String pinnumber = "" + Math.abs((random.nextLong() % 9000L) + 1000L);
+            String facility = "";
+            if (c1.isSelected()) {
+                facility = facility + "ATM Card";
+            } else if (c2.isSelected()) {
+                facility = facility + "Internet Banking";
+            } else if (c3.isSelected()) {
+                facility = facility + "Mobile Banking";
+            } else if (c4.isSelected()) {
+                facility = facility + "EMAIL & SMS Alerts";
+            } else if (c5.isSelected()) {
+                facility = facility + "Cheque Book";
+            } else if (c6.isSelected()) {
+                facility = facility + "E-Statement";
+            }
+            try {
+                if (accountType.equals("")) {
+                    JOptionPane.showMessageDialog(null, "Account Type is Required");
+                } else {
+                    Conn conn = new Conn();
+                    String query1 = "INSERT INTO signupthree VALUES ('" + formno + "','" + accountType + "','"
+                            + cardnumber + "','" + pinnumber + "','" + facility + "')";
+                    String query2 = "INSERT INTO signupthree VALUES ('" + formno + "','" + accountType + "','"
+                            + cardnumber + "','" + pinnumber + "')";
 
+                    conn.s.executeUpdate(query1);
+                    conn.s.executeUpdate(query2);
+                    JOptionPane.showMessageDialog(null, "Card Number:" + cardnumber + "\n Pin:" + pinnumber);
+                }
 
-            }catch(Exception e){
+            } catch (Exception e) {
                 System.out.println(e);
             }
 
-
-
-
-        }else if(ae.getSource()==cancel){
+        } else if (ae.getSource() == cancel) {
 
         }
     }
